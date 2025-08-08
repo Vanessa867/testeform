@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulário Vocacional</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 40px;
+    background: url('images/PRINCIPAL.png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  form {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    margin-left: 40px;
+    border: none;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    color: #073b88;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #1a4f8d;
+    font-size: 14px;
+  }
+
+  label.required::after {
+    content: " *";
+    color: red;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background-color: #fff;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #1a4f8d;
+    outline: none;
+    box-shadow: 0 0 6px rgba(26, 79, 141, 0.3);
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    background: linear-gradient(135deg, #073b88, #1a4f8d);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s ease, transform 0.2s;
+  }
+
+  button:hover {
+    background: linear-gradient(135deg, #1a4f8d, #073b88);
+    transform: translateY(-2px);
+  }
+  
+  .blue {
+    color: #073b88; /* azul */
+  }
+  .yellow {
+    color: #af9503; /* amarelo */
+  }
+  .form-title {
+    text-align: center;
+    font-size: 1.9em;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+</style>
+</head>
+<body>
+
+  <form id="formulario-contato" action="https://formcarry.com/s/jhwdY9KLYuE" method="POST" enctype="multipart/form-data">
+   <h2 class="form-title">
+  <span class="blue">Deixe o seu contato</span><br>
+  <span class="yellow">para que possamos conversar!</span>
+</h2>
+
+
+    <label for="nome" class="required">Nome:</label>
+    <input type="text" id="nome" name="nome" required>
+
+    <label for="celular" class="required">Celular:</label>
+    <input type="tel" id="celular" name="celular" required>
+
+    <label for="email" class="required">Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="estado" class="required">Seu Estado:</label>
+    <select id="estado" name="estado" required>
+      <option value="">Selecione um estado</option>
+      <option value="AC">Acre</option>
+      <option value="AL">Alagoas</option>
+      <option value="AP">Amapá</option>
+      <option value="AM">Amazonas</option>
+      <option value="BA">Bahia</option>
+      <option value="CE">Ceará</option>
+      <option value="DF">Distrito Federal</option>
+      <option value="ES">Espírito Santo</option>
+      <option value="GO">Goiás</option>
+      <option value="MA">Maranhão</option>
+      <option value="MT">Mato Grosso</option>
+      <option value="MS">Mato Grosso do Sul</option>
+      <option value="MG">Minas Gerais</option>
+      <option value="PA">Pará</option>
+      <option value="PB">Paraíba</option>
+      <option value="PR">Paraná</option>
+      <option value="PE">Pernambuco</option>
+      <option value="PI">Piauí</option>
+      <option value="RJ">Rio de Janeiro</option>
+      <option value="RN">Rio Grande do Norte</option>
+      <option value="RS">Rio Grande do Sul</option>
+      <option value="RO">Rondônia</option>
+      <option value="RR">Roraima</option>
+      <option value="SC">Santa Catarina</option>
+      <option value="SP">São Paulo</option>
+      <option value="SE">Sergipe</option>
+      <option value="TO">Tocantins</option>
+    </select>
+
+    <label for="cidade" class="required">Sua Cidade:</label>
+    <input type="text" id="cidade" name="cidade" required>
+
+    <label for="mensagem" class="required">Mensagem:</label>
+    <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+
+    <label for="setor" class="required">Setor:</label>
+    <select id="setor" name="setor" required onchange="atualizarEmail()">
+      <option value="">Selecione o setor</option>
+      <option value="Alagoas">Setor Alagoas</option>
+      <option value="Bahia">Setor Bahia</option>
+      <option value="Pernambuco">Setor Pernambuco</option>
+      <option value="São Paulo">Setor São Paulo</option>
+      <option value="Rio Grande do Norte">Setor Rio Grande do Norte</option>
+    </select>
+
+    <label for="emailResponsavel">Email da Responsável:</label>
+    <input type="email" id="emailResponsavel" name="emailResponsavel" readonly>
+
+    <div class="checkbox-container">
+      <label for="privacidade">
+        Ao enviar concordo em receber comunicações. Ao informar meus dados, eu concordo com a 
+        <a href="#">Política de Privacidade</a>.
+      </label>
+    </div>
+
+    <button type="submit">Enviar</button>
+  </form>
+
+  <script>
+    function atualizarEmail() {
+      const setor = document.getElementById("setor").value;
+      const emailField = document.getElementById("emailResponsavel");
+      const form = document.getElementById("formulario-contato");
+
+      const dadosSetores = {
+        "Alagoas": {
+          email: "sav.saviniane-al@asbeas.com.br",
+          action: "https://formcarry.com/s/jhwdY9KLYuE"
+        },
+        "Bahia": {
+          email: "sav.saviniane-ba@asbeas.com.br",
+          action: "https://formcarry.com/s/2ZDyZhRjA5x"
+        },
+        "Pernambuco": {
+          email: "sav.saviniane-pe@asbeas.com.br",
+          action: "https://formcarry.com/s/FORMCARRY_PERNAMBUCO"
+        },
+        "São Paulo": {
+          email: "sav.saviniane-sp@asbeas.com.br",
+          action: "https://formcarry.com/s/FORMCARRY_SAOPAULO"
+        },
+        "Rio Grande do Norte": {
+          email: "sav.saviniane-rn@asbeas.com.br",
+          action: "https://formcarry.com/s/FORMCARRY_RN"
+        }
+      };
+
+      if (dadosSetores[setor]) {
+        emailField.value = dadosSetores[setor].email;
+        form.action = dadosSetores[setor].action;
+      } else {
+        emailField.value = "";
+        form.action = "#";
+      }
+    }
+  </script>
+
+</body>
+</html>
